@@ -24,10 +24,8 @@ function Hospitals() {
     getHospitals();
   }, []);
 
-  // Get unique cities for filter
   const cities = ["All", ...new Set(hospitals.map(h => h.city).filter(Boolean))];
 
-  // Filter hospitals based on search and city
   const filteredHospitals = hospitals.filter(h => {
     const matchSearch = h.hospital_name?.toLowerCase().includes(search.toLowerCase()) ||
                        h.city?.toLowerCase().includes(search.toLowerCase()) ||
@@ -36,7 +34,6 @@ function Hospitals() {
     return matchSearch && matchCity;
   });
 
-  // Calculate statistics
   const totalHospitals = hospitals.length;
   const activeHospitals = hospitals.filter(h => h.isActive !== false).length;
   const totalCities = [...new Set(hospitals.map(h => h.city).filter(Boolean))].length;
@@ -451,7 +448,6 @@ function Hospitals() {
   </div>
 </div>
 
-        {/* Search and Filter Controls */}
         <div className="hosp-controls">
           <div className="hosp-search">
             <input
@@ -477,7 +473,6 @@ function Hospitals() {
           </div>
         </div>
 
-        {/* Hospitals Table */}
         <div className="hosp-table-container">
           {loading ? (
             <div className="hosp-loading">
@@ -569,7 +564,6 @@ function Hospitals() {
           )}
         </div>
 
-        {/* Footer with info */}
         {!loading && filteredHospitals.length > 0 && (
           <div style={{
             marginTop: "16px",

@@ -16,7 +16,7 @@ function useChartJs(cb, deps) {
       document.head.appendChild(s);
     }
     return () => chart?.destroy();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  
   }, deps);
   return ref;
 }
@@ -41,7 +41,7 @@ export default function Analytics() {
     })();
   }, []);
 
-  // ── derived data ──────────────────────────────────────────────────────────
+ 
   const cities = ["All", ...new Set(hospitals.map(h => h.city).filter(Boolean))];
   const filtered = hospitals.filter(h => {
     const q = search.toLowerCase();
@@ -57,13 +57,13 @@ export default function Analytics() {
   const cityCount = new Set(hospitals.map(h => h.city).filter(Boolean)).size;
   const coverageRate = totalHospitals ? Math.round((activeCount / totalHospitals) * 100) : 0;
 
-  // city distribution for bar chart
+  
   const cityMap = {};
   hospitals.forEach(h => { if (h.city) cityMap[h.city] = (cityMap[h.city] || 0) + 1; });
   const cityLabels = Object.keys(cityMap);
   const cityData = Object.values(cityMap);
 
-  // monthly registrations
+  
   const monthMap = {};
   hospitals.forEach(h => {
     if (h.createdAt) {
@@ -75,7 +75,7 @@ export default function Analytics() {
   const monthLabels = Object.keys(monthMap);
   const monthData = Object.values(monthMap);
 
-  // ── charts ────────────────────────────────────────────────────────────────
+
   const barRef = useChartJs(canvas => {
     return new window.Chart(canvas, {
       type: "bar",
@@ -147,7 +147,7 @@ export default function Analytics() {
     });
   }, [hospitals]);
 
-  // ── render ────────────────────────────────────────────────────────────────
+  
   return (
     <>
       <style>{`
@@ -351,7 +351,7 @@ export default function Analytics() {
       `}</style>
 
       <div className="an">
-        {/* ── Header ── */}
+        
         <div className="an-header">
           <div>
             <h1 className="an-title">Hospital Analytics</h1>
@@ -363,7 +363,7 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* ── Stat Cards ── */}
+
         <div className="an-stats">
           {[
             { label: "Total Hospitals", val: totalHospitals, color: "#0ea5e9", bg: "#e0f2fe", icon: (
@@ -396,7 +396,7 @@ export default function Analytics() {
           ))}
         </div>
 
-        {/* ── Charts ── */}
+
         <div className="an-charts">
           <div className="an-card">
             <div className="an-card-title">Hospitals by City</div>
@@ -431,7 +431,7 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* ── Controls ── */}
+
         <div className="an-controls">
           <div className="an-search-wrap">
             <svg className="an-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -452,7 +452,7 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* ── Table ── */}
+
         <div className="an-table-card">
           {loading ? (
             <div className="an-loading"><div className="an-spinner" /></div>
@@ -515,7 +515,7 @@ export default function Analytics() {
           )}
         </div>
 
-        {/* ── Footer ── */}
+
         {!loading && filtered.length > 0 && (
           <div className="an-footer">
             <span>Showing <strong style={{ color: "#0f172a" }}>{filtered.length}</strong> of {hospitals.length} hospitals</span>

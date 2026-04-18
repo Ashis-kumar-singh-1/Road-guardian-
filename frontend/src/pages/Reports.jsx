@@ -20,7 +20,6 @@ export default function Reports() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [severityFilter, setSeverityFilter] = useState("All");
 
-  // 🔥 FETCH DATA FROM BACKEND
   const fetchIncidents = async () => {
     try {
       const res = await fetch("http://localhost:5000/api/accidents");
